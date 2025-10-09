@@ -26,4 +26,3 @@ graph TB
 | **Orchestration** | Databricks Workflows | Pipeline orchestration & scheduling |
 | **Data Modeling** | Dynamic Notebooks (Python) | SCD Type 1 & fact table builders |
 | **SQL Transformation** | DBT (Data Build Tool) | SQL-first transformation workflows |
-| **Serving** | Databricks SQL Warehouses | BI & analytics endpoints |
