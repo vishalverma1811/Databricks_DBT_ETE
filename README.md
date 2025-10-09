@@ -1,1 +1,31 @@
-# Databricks_DBT_ETE
+# Databricks-Flight-Booking-Data-Pipeline
+🚀 Project Overview
+This project implements an industry-grade data engineering pipeline using modern cloud technologies to process flight booking data through a Medallion Architecture. The solution demonstrates real-world scenarios including incremental data ingestion, declarative transformations, dynamic dimensional modeling with Slowly Changing Dimensions (SCD), and SQL-first transformations with DBT.
+## 🏗️ Architecture
+```mermaid
+graph TB
+    A[CSV Source Files] --> B[Autoloader Incremental Ingestion]
+    B --> C[Bronze Layer - Raw Data]
+    C --> D[Lakeflow Declarative Pipelines]
+    D --> E[Silver Layer - Cleaned Data]
+    E --> F[Dynamic SCD Builder]
+    E --> G[Dynamic Fact Table Builder]
+    F --> H[Gold Layer - Star Schema]
+    G --> H
+    H --> I[Databricks SQL Warehouse]
+    I --> J[BI Tools & Analytics]
+    H --> K[DBT Transformations]
+    K --> I
+```
+## 🛠 Tech Stack
+
+| Layer | Technology | Purpose |
+|-------|------------|---------|
+| **Compute & Platform** | Databricks Free Edition | Unified data analytics platform |
+| **Storage** | Delta Lake | ACID transactions, schema evolution |
+| **Ingestion** | Spark Structured Streaming + Autoloader | Incremental file processing |
+| **Transformation** | Lakeflow Declarative Pipelines | Declarative ETL with data quality |
+| **Orchestration** | Databricks Workflows | Pipeline orchestration & scheduling |
+| **Data Modeling** | Dynamic Notebooks (Python) | SCD Type 1 & fact table builders |
+| **SQL Transformation** | DBT (Data Build Tool) | SQL-first transformation workflows |
+| **Serving** | Databricks SQL Warehouses | BI & analytics endpoints |
