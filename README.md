@@ -13,9 +13,7 @@ graph TB
     F --> H[Gold Layer - Star Schema]
     G --> H
     H --> I[Databricks SQL Warehouse]
-    I --> J[BI Tools & Analytics]
     H --> K[DBT Transformations]
-    K --> I
 ```
 ## 🛠 Tech Stack
 
