@@ -5,15 +5,32 @@ This project implements an industry-grade data engineering pipeline using modern
 ```mermaid
 graph TB
     A[CSV Source Files] --> B[Autoloader Incremental Ingestion]
-    B --> C[Bronze Layer - Raw Data]
+    B --> C[Bronze Layer Tables]
     C --> D[Lakeflow Declarative Pipelines]
-    D --> E[Silver Layer - Cleaned Data]
+    D --> E[Silver Layer Tables]
     E --> F[Dynamic SCD Builder]
     E --> G[Dynamic Fact Table Builder]
-    F --> H[Gold Layer - Star Schema]
+    F --> H[Gold Layer Tables]
     G --> H
-    H --> I[Databricks SQL Warehouse]
-    H --> K[DBT Transformations]
+    
+    subgraph "Databricks Unity Catalog"
+        subgraph "bronze_schema" 
+            C
+        end
+        subgraph "silver_schema"
+            E
+        end
+        subgraph "gold_schema"
+            H
+        end
+    end
+    
+    H --> I[Databricks SQL Warehouse<br/>Compute Endpoint]
+    
+    I --> K[DBT Connection<br/>Server Hostname + HTTP Path<br/>Access Token]
+    K --> L[DBT Transformations]
+    L --> M[DBT Creates/Updates Tables]
+    M --> H
 ```
 ## 🛠 Tech Stack
 
